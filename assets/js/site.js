@@ -4,9 +4,6 @@
   document.documentElement.classList.add('js');
   const menu = document.getElementById('menu-toggle');
   const nav = document.getElementById('main-nav');
-  const filterButtons = [...document.querySelectorAll('[data-pub-filter]')];
-  const publicationGroups = [...document.querySelectorAll('.pub-group')];
-
   const closeMenu = (restoreFocus = false) => {
     menu.setAttribute('aria-expanded', 'false');
     nav.classList.remove('open');
@@ -35,30 +32,12 @@
     if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') closeMenu(true);
   });
 
-  const setPublicationFilter = category => {
-    filterButtons.forEach(button => {
-      button.setAttribute('aria-pressed', String(button.dataset.pubFilter === category));
-    });
-    publicationGroups.forEach(group => {
-      group.hidden = category !== 'all' && group.dataset.category !== category;
-    });
-    const count = publicationGroups.filter(group => !group.hidden)
-      .reduce((total, group) => total + group.querySelectorAll('.pub').length, 0);
-    document.getElementById('pub-status').textContent = `${count} publication${count === 1 ? '' : 's'} shown.`;
-  };
-  filterButtons.forEach(button => {
-    button.addEventListener('click', () => setPublicationFilter(button.dataset.pubFilter));
-  });
-
   const revealHash = () => {
     let id;
     try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
     const target = document.getElementById(id);
     if (!target) return;
 
-    // A direct article link must reveal the article even after a filter hid it.
-    const publicationGroup = target.closest('.pub-group');
-    if (publicationGroup && publicationGroup.hidden) setPublicationFilter('all');
     let parent = target;
     while (parent) {
       if (parent.tagName === 'DETAILS') parent.open = true;
