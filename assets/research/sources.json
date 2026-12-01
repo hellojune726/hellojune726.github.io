@@ -86,7 +86,7 @@
       "viewer_title": "Im et al., Fig. 2 — Trapped bubbles and tip angles",
       "alt": "Original X-ray radiographs show water droplets frozen at minus 5, minus 10, and minus 20 degrees Celsius, with bubble-free vacuum comparisons. The graph plots measured tip angle against substrate temperature for ambient pressure and vacuum conditions. All panels a through f, scales, and graph labels are preserved.",
       "caption": "X-ray images and tip-angle measurements of 1 µL water droplets compare substrate temperatures and ambient-pressure versus vacuum conditions, linking trapped bubbles to the final shape. All scale bars: 200 µm.",
-      "source_url": "https://authors.elsevier.com/sd/article/S2950-6360(26)00359-2",
+      "source_url": "https://www.cell.com/newton/fulltext/S2950-6360(26)00359-2",
       "source_label": "Im et al., public preprint arXiv:2511.20571v1, Fig. 2",
       "modification": "Original panels, scales, and measured data preserved."
     },
@@ -189,7 +189,7 @@
     {
       "asset": "assets/research/water-freezing-timelapse.webp",
       "source_file_name": "2511.20571.pdf",
-      "source_url": "https://authors.elsevier.com/sd/article/S2950-6360(26)00359-2",
+      "source_url": "https://www.cell.com/newton/fulltext/S2950-6360(26)00359-2",
       "source_sha256": "abfee99f34de70e57360ba230dd42f5ed1ee08319b0c1f9e06ad1a8f0723dd4b",
       "source_page": 2,
       "source_xref": 45,
@@ -212,7 +212,7 @@
     {
       "asset": "assets/research/water-freezing-front-frame.webp",
       "source_file_name": "2511.20571.pdf",
-      "source_url": "https://authors.elsevier.com/sd/article/S2950-6360(26)00359-2",
+      "source_url": "https://www.cell.com/newton/fulltext/S2950-6360(26)00359-2",
       "source_sha256": "abfee99f34de70e57360ba230dd42f5ed1ee08319b0c1f9e06ad1a8f0723dd4b",
       "source_page": 2,
       "source_xref": 45,
