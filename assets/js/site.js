@@ -4,6 +4,14 @@
   document.documentElement.classList.add('js');
   const menu = document.getElementById('menu-toggle');
   const nav = document.getElementById('main-nav');
+  const sectionLinks = [...nav.querySelectorAll('a[href^="#"]')];
+  const languageLinks = document.querySelectorAll('.language-switch a[hreflang]');
+  const syncLanguageLinks = () => {
+    languageLinks.forEach(link => { link.hash = window.location.hash; });
+  };
+  syncLanguageLinks();
+  window.addEventListener('hashchange', syncLanguageLinks);
+
   const closeMenu = (restoreFocus = false) => {
     menu.setAttribute('aria-expanded', 'false');
     nav.classList.remove('open');
@@ -53,17 +61,17 @@
   });
   if (location.hash) revealHash();
 
-  const sections = [...nav.querySelectorAll('a')].map(link => document.querySelector(link.getAttribute('href')));
+  const sections = sectionLinks.map(link => document.getElementById(link.hash.slice(1))).filter(Boolean);
   let pendingHighlight = false;
   const highlight = () => {
     let current = null;
     sections.forEach(section => {
       if (section.getBoundingClientRect().top <= 140) current = section.id;
     });
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+    if (sections.length && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
       current = sections[sections.length - 1].id;
     }
-    nav.querySelectorAll('a').forEach(link => {
+    sectionLinks.forEach(link => {
       if (link.getAttribute('href') === `#${current}`) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
@@ -146,7 +154,10 @@
     if (marathonPopup.open) return;
     lastMarathonTrigger = trigger;
     if (typeof marathonPopup.showModal !== 'function') {
-      window.alert('Sub-4 marathoner\n42.195 km · 3:59:22\n2025 Incheon Marathon · 23 November 2025');
+      const message = document.documentElement.lang === 'ko'
+        ? '마라톤 4시간 이내 완주\n42.195 km · 3시간 59분 22초\n2025 인천마라톤 · 2025년 11월 23일'
+        : 'Sub-4 marathoner\n42.195 km · 3:59:22\n2025 Incheon Marathon · 23 November 2025';
+      window.alert(message);
       return;
     }
     marathonPopup.showModal();

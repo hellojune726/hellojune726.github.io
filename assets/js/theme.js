@@ -18,8 +18,11 @@
     root.dataset.themePreference = preference;
     if (themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? '#141414' : '#ffffff');
     if (toggle) {
-      const label = preference === 'system' ? `System (${theme})` : preference;
-      toggle.setAttribute('aria-label', `Color theme: ${label}`);
+      const labels = root.lang === 'ko'
+        ? { system: '시스템 설정', light: '라이트', dark: '다크', title: '화면 테마' }
+        : { system: 'System', light: 'light', dark: 'dark', title: 'Color theme' };
+      const label = preference === 'system' ? `${labels.system} (${labels[theme]})` : labels[preference];
+      toggle.setAttribute('aria-label', `${labels.title}: ${label}`);
     }
     choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeChoice === preference)));
   };
